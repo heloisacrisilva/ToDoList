@@ -1,0 +1,164 @@
+{
+    "swagger": "2.0",
+    "info": {
+      "version": "1.0.0",
+      "title": "To-Do List API",
+      "description": "API para gerenciar tarefas e categorias de uma lista de afazeres."
+    },
+    "host": "localhost:3001",
+    "basePath": "/todolist",
+    "schemes": ["http"],
+    "paths": {
+      "/tasks": {
+        "get": {
+          "summary": "Obter todas as tarefas",
+          "description": "Recupera uma lista de todas as tarefas.",
+          "responses": {
+            "200": {
+              "description": "Lista de tarefas"
+            }
+          }
+        },
+        "post": {
+          "summary": "Criar nova tarefa",
+          "description": "Adiciona uma nova tarefa com título, descrição, prioridade e categoria.",
+          "parameters": [
+            {
+              "in": "body",
+              "name": "task",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "description": { "type": "string" },
+                  "priority": { "type": "string" },
+                  "categoryid": { "type": "integer" }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "201": {
+              "description": "Tarefa criada com sucesso"
+            }
+          }
+        }
+      },
+      "/tasks/{id}": {
+        "get": {
+          "summary": "Obter tarefa por ID",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "type": "integer"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Tarefa específica"
+            },
+            "404": {
+              "description": "Tarefa não encontrada"
+            }
+          }
+        },
+        "delete": {
+          "summary": "Excluir tarefa",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "type": "integer"
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Tarefa excluída com sucesso"
+            }
+          }
+        },
+        "patch": {
+          "summary": "Atualizar tarefa",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "in": "body",
+              "name": "task",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "description": { "type": "string" },
+                  "status": { "type": "string" },
+                  "priority": { "type": "string" },
+                  "categoryId": { "type": "integer" }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Tarefa atualizada com sucesso"
+            }
+          }
+        }
+      },
+      "/categories": {
+        "post": {
+          "summary": "Criar nova categoria",
+          "parameters": [
+            {
+              "in": "body",
+              "name": "category",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "201": {
+              "description": "Categoria criada com sucesso"
+            }
+          }
+        },
+        "get": {
+          "summary": "Obter todas as categorias",
+          "responses": {
+            "200": {
+              "description": "Lista de categorias"
+            }
+          }
+        }
+      },
+      "/categories/{id}": {
+        "delete": {
+          "summary": "Excluir categoria",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "type": "integer"
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "Categoria excluída com sucesso"
+            }
+          }
+        }
+      }
+    }
+  }
+  
